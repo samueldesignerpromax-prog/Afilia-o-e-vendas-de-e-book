@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SamuelDesignerProMax - eBooks Premium & Afiliados</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --purple: #9b59b6;
+            --orange: #e67e22;
+            --gold: #f1c40f;
+            --dark-blue: #1a2530;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--dark-blue);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--gold);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .user-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .auth-buttons {
+            display: flex;
+        }
+        
+        .auth-btn {
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 4px;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .auth-btn:hover {
+            background-color: white;
+            color: var(--secondary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 37, 48, 0.9), rgba(26, 37, 48, 0.9)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 14px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+        }
+        
+        .btn-accent:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-purple {
+            background-color: var(--purple);
+        }
+        
+        .btn-purple:hover {
+            background-color: #8e44ad;
+        }
+        
+        .btn-orange {
+            background-color: var(--orange);
+        }
+        
+        .btn-orange:hover {
+            background-color: #d35400;
+        }
+        
+        .btn-gold {
+            background-color: var(--gold);
+            color: #333;
+        }
+        
+        .btn-gold:hover {
+            background-color: #f39c12;
+        }
+        
+        /* Designer Info */
+        .designer-info {
+            padding: 80px 0;
+            background: white;
+            text-align: center;
+        }
+        
+        .designer-card {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(135deg, #1a2530 0%, #2c3e50 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .designer-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--gold));
+        }
+        
+        .designer-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            background: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .designer-card h2 {
+            margin-bottom: 15px;
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+        
+        .designer-card p {
+            margin-bottom: 25px;
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        
+        .pix-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .pix-info h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .pix-qr {
+            width: 200px;
+            height: 200px;
+            margin: 15px auto;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: var(--dark-blue);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .pix-instructions {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Affiliate Section */
+        .affiliate-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #1a2530 0%, #3498db 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .affiliate-section h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .affiliate-section p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+        
+        .affiliate-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .step-card {
+            text-align: center;
+            padding: 40px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            background: white;
+            border-top: 4px solid var(--primary);
+        }
+        
+        .step-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 0 auto 25px;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .step-card h3 {
+            margin-bottom: 15px;
+            color: var(--secondary);
+            font-size: 1.4rem;
+        }
+        
+        /* Affiliate Form */
+        .affiliate-form-section {
+            padding: 100px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border-top: 5px solid var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--secondary);
+            font-size: 1rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .success-message {
+            display: none;
+            background: var(--success);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+        
+        /* Products Section */
+        .products-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: var(--secondary);
+            font-weight: 700;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .filters {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 10px 20px;
+            margin: 0 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--accent);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .product-info {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-category {
+            color: var(--primary);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .product-title {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--secondary);
+            flex-grow: 1;
+            font-weight: 600;
+        }
+        
+        .product-description {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            flex-grow: 1;
+            line-height: 1.5;
+        }
+        
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #777;
+        }
+        
+        .product-rating {
+            color: #f39c12;
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .add-to-cart, .buy-now {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .add-to-cart {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #2980b9;
+        }
+        
+        .buy-now {
+            background-color: var(--purple);
+            color: white;
+        }
+        
+        .buy-now:hover {
+            background-color: #8e44ad;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-blue);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .footer-column i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        .modal-icon {
+            font-size: 4rem;
+            color: var(--success);
+            margin-bottom: 20px;
+        }
+        
+        .modal h2 {
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .modal p {
+            margin-bottom: 25px;
+            color: #666;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            .user-actions {
+                margin-top: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .designer-card {
+                padding: 30px 20px;
+            }
+            
+            .pix-qr {
+                width: 150px;
+                height: 150px;
+                font-size: 3.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-crown"></i> <span>Samuel</span>DesignerProMax
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#products">eBooks</a></li>
+                        <li><a href="#affiliate">Afiliados</a></li>
+                        <li><a href="#designer-info">Sobre</a></li>
+                        <li><a href="#contact">Contato</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <div class="auth-buttons">
+                        <button class="auth-btn" id="loginBtn">Entrar</button>
+                        <button class="auth-btn" id="registerBtn">Cadastrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Conhecimento que Transforma Carreiras</h1>
+            <p>eBooks premium sobre design, desenvolvimento e marketing digital criados por SamuelDesignerProMax. Aprenda com um especialista e alcance novos patamares em sua carreira.</p>
+            <a href="#products" class="btn btn-gold">Explorar eBooks</a>
+            <a href="#affiliate-form" class="btn btn-orange">Torne-se Afiliado</a>
+        </div>
+    </section>
+
+    <!-- Designer Info -->
+    <section class="designer-info" id="designer-info">
+        <div class="container">
+            <h2 class="section-title">O Criador</h2>
+            <p class="section-subtitle">Especialista em design e desenvolvimento com anos de experiência no mercado digital</p>
+            <div class="designer-card">
+                <div class="designer-avatar">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h2>SamuelDesignerProMax</h2>
+                <p>Designer & Desenvolvedor especializado em criação de conteúdos educativos de alta qualidade. Meu objetivo é compartilhar conhecimento que faça a diferença na sua carreira.</p>
+                <div class="pix-info">
+                    <h3><i class="fas fa-qrcode"></i> Pagamento via PIX</h3>
+                    <div class="pix-qr">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <p class="pix-instructions">Escaneie o QR Code para pagamento</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Affiliate Section -->
+    <section class="affiliate-section" id="affiliate">
+        <div class="container">
+            <h2>Programa de Afiliados Exclusivo</h2>
+            <p>Junte-se à nossa rede de afiliados e ganhe comissões generosas indicando nossos eBooks. Uma oportunidade real de gerar renda extra com produtos de altíssima qualidade.</p>
+            
+            <div class="affiliate-stats">
+                <div class="stat-card">
+                    <div class="stat-number">40%</div>
+                    <div class="stat-label">Comissão</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">R$ 20-80</div>
+                    <div class="stat-label">Por Venda</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">15 Dias</div>
+                    <div class="stat-label">Cookie Duration</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">R$ 7.500+</div>
+                    <div class="stat-label">Ganhos Mensais</div>
+                </div>
+            </div>
+            
+            <a href="#affiliate-form" class="btn btn-gold">Quero ser Afiliado</a>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">Como Funciona</h2>
+            <p class="section-subtitle">Um processo simples e direto para você começar a ganhar comissões</p>
+            <div class="steps">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Cadastre-se</h3>
+                    <p>Preencha nosso formulário de inscrição. É rápido, gratuito e sem complicações.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Promova</h3>
+                    <p>Use seus links exclusivos para promover nossos eBooks em suas plataformas.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Ganhe Comissões</h3>
+                    <p>Receba até 40% de comissão por cada venda realizada através dos seus links.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Receba Pagamentos</h3>
+                    <p>Pagamentos realizados mensalmente via PIX ou transferência bancária.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Affiliate Form -->
+    <section class="affiliate-form-section" id="affiliate-form">
+        <div class="container">
+            <h2 class="section-title">Cadastre-se como Afiliado</h2>
+            <p class="section-subtitle">Preencha o formulário abaixo e comece a ganhar comissões</p>
+            <div class="form-container">
+                <form id="affiliateRegistration">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">Nome *</label>
+                            <input type="text" id="firstName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Sobrenome *</label>
+                            <input type="text" id="lastName" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">E-mail *</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Telefone/WhatsApp *</label>
+                        <input type="tel" id="phone" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="website">Website/Blog (opcional)</label>
+                        <input type="url" id="website" class="form-control" placeholder="https://">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="socialMedia">Redes Sociais (opcional)</label>
+                        <input type="text" id="socialMedia" class="form-control" placeholder="Instagram, YouTube, TikTok, etc.">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="promotionMethods">Como pretende promover nossos produtos? *</label>
+                        <select id="promotionMethods" class="form-control" required>
+                            <option value="">Selecione uma opção</option>
+                            <option value="website">Site/Blog</option>
+                            <option value="social">Redes Sociais</option>
+                            <option value="email">Email Marketing</option>
+                            <option value="youtube">YouTube</option>
+                            <option value="other">Outros</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" required>
+                            Concordo com os <a href="#" style="color: var(--primary);">Termos do Programa de Afiliados</a> *
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-orange" style="width: 100%; padding: 16px; font-size: 1.1rem;">Cadastrar como Afiliado</button>
+                
+                    <div class="success-message" id="successMessage">
+                        <i class="fas fa-check-circle"></i> Cadastro realizado com sucesso! Em breve entraremos em contato.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <div class="container">
+            <h2 class="section-title">eBooks em Destaque</h2>
+            <p class="section-subtitle">Conteúdos premium desenvolvidos com expertise de mercado para acelerar sua carreira</p>
+            
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="design">Design</button>
+                <button class="filter-btn" data-filter="development">Desenvolvimento</button>
+                <button class="filter-btn" data-filter="marketing">Marketing</button>
+                <button class="filter-btn" data-filter="promocao">Promoções</button>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+                <!-- Produtos serão inseridos via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>SamuelDesignerProMax</h3>
+                    <p>Criador de eBooks premium sobre design, desenvolvimento e marketing digital. Conhecimento que transforma carreiras.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Afiliados</h3>
+                    <ul>
+                        <li><a href="#affiliate">Programa de Afiliados</a></li>
+                        <li><a href="#affiliate-form">Cadastre-se</a></li>
+                        <li><a href="#">Área do Afiliado</a></li>
+                        <li><a href="#">Recursos</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> contato@samueldesignerpromax.com</li>
+                        <li><i class="fas fa-phone"></i> (11) 91303-1275</li>
+                        <li><i class="fas fa-qrcode"></i> Pagamento via PIX</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Redes Sociais</h3>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                        <li><a href="#"><i class="fab fa-tiktok"></i> TikTok</a></li>
+                        <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 SamuelDesignerProMax. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div class="modal-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Cadastro Realizado!</h2>
+            <p>Seu cadastro como afiliado foi realizado com sucesso. Em breve entraremos em contato com mais informações.</p>
+            <button class="btn btn-primary" id="closeSuccessModal">Fechar</button>
+        </div>
+    </div>
+
+    <script>
+        // Dados dos eBooks
+        const ebooks = [
+            {
+                id: 1,
+                name: "Design Profissional para Iniciantes",
+                category: "design",
+                price: 67.90,
+                originalPrice: 97.90,
+                image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "Aprenda os fundamentos do design gráfico e crie projetos impressionantes mesmo sem experiência prévia.",
+                author: "SamuelDesignerProMax",
+                pages: 220,
+                rating: 4.9,
+                format: "PDF, EPUB",
+                isPromo: true
+            },
+            {
+                id: 2,
+                name: "Web Development Moderno",
+                category: "development",
+                price: 79.90,
+                originalPrice: 99.90,
+                image: "https://images.unsplash.com/photo-1627398242454-45a1465c2479?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "Domine as tecnologias mais recentes para desenvolvimento web e crie aplicações modernas e responsivas.",
+                author: "SamuelDesignerProMax",
+                pages: 320,
+                rating: 4.8,
+                format: "PDF, EPUB",
+                isPromo: true
+            },
+            {
+                id: 3,
+                name: "Marketing Digital para Designers",
+                category: "marketing",
+                price: 57.90,
+                image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "Estratégias comprovadas para designers promoverem seu trabalho online e conquistarem mais clientes.",
+                author: "SamuelDesignerProMax",
+                pages: 180,
+                rating: 4.7,
+                format: "PDF, EPUB",
+                isPromo: false
+            },
+            {
+                id: 4,
+                name: "UI/UX Design Avançado",
+                category: "design",
+                price: 87.90,
+                image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "Técnicas avançadas para criar interfaces incríveis e experiências memoráveis para os usuários.",
+                author: "SamuelDesignerProMax",
+                pages: 280,
+                rating: 5.0,
+                format: "PDF, EPUB",
+                isPromo: false
+            },
+            {
+                id: 5,
+                name: "JavaScript para Aplicações Reais",
+                category: "development",
+                price: 74.90,
+                image: "https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "Aprenda JavaScript de forma prática criando projetos reais que você pode usar em seu portfólio.",
+                author: "SamuelDesignerProMax",
+                pages: 260,
+                rating: 4.8,
+                format: "PDF, EPUB",
+                isPromo: false
+            },
+            {
+                id: 6,
+                name: "Estratégias de Growth Marketing",
+                category: "marketing",
+                price: 69.90,
+                originalPrice: 89.90,
+                image: "https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                description: "Metodologias testadas para acelerar o crescimento de negócios digitais através do marketing.",
+                author: "SamuelDesignerProMax",
+                pages: 230,
+                rating: 4.9,
+                format: "PDF, EPUB",
+                isPromo: true
+            }
+        ];
+
+        // Elementos DOM
+        const productsGrid = document.getElementById('productsGrid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const affiliateForm = document.getElementById('affiliateRegistration');
+        const successMessage = document.getElementById('successMessage');
+        const successModal = document.getElementById('successModal');
+        const closeSuccessModal = document.getElementById('closeSuccessModal');
+        const closeModalBtn = document.querySelector('.close-modal');
+        
+        // Inicializar a loja
+        function initStore() {
+            displayEbooks(ebooks);
+            setupEventListeners();
+        }
+        
+        // Exibir eBooks
+        function displayEbooks(ebooksToShow) {
+            productsGrid.innerHTML = '';
+            
+            ebooksToShow.forEach(ebook => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                let badgeHTML = '';
+                if (ebook.isPromo) {
+                    badgeHTML = `<div class="product-badge">PROMOÇÃO</div>`;
+                }
+                
+                let originalPriceHTML = '';
+                if (ebook.originalPrice) {
+                    originalPriceHTML = `<span style="text-decoration: line-through; color: #999; font-size: 1rem; margin-right: 10px;">R$ ${ebook.originalPrice.toFixed(2)}</span>`;
+                }
+                
+                productCard.innerHTML = `
+                    <div style="position: relative;">
+                        <img src="${ebook.image}" alt="${ebook.name}" class="product-image">
+                        ${badgeHTML}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${ebook.category.toUpperCase()}</div>
+                        <h3 class="product-title">${ebook.name}</h3>
+                        <p class="product-description">${ebook.description}</p>
+                        <div class="product-meta">
+                            <div class="product-author">por ${ebook.author}</div>
+                            <div class="product-rating">⭐ ${ebook.rating}</div>
+                        </div>
+                        <div class="product-meta">
+                            <div>${ebook.pages} páginas</div>
+                            <div>${ebook.format}</div>
+                        </div>
+                        <div class="product-price">
+                            ${originalPriceHTML}R$ ${ebook.price.toFixed(2)}
+                        </div>
+                        <div class="product-actions">
+                            <button class="buy-now" data-id="${ebook.id}">Comprar Agora</button>
+                        </div>
+                    </div>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+            
+            // Adicionar eventos aos botões de compra
+            document.querySelectorAll('.buy-now').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const ebookId = parseInt(e.target.getAttribute('data-id'));
+                    const ebook = ebooks.find(p => p.id === ebookId);
+                    
+                    // Simular abertura de modal de pagamento
+                    alert(`Redirecionando para página de pagamento...\n\nProduto: ${ebook.name}\nValor: R$ ${ebook.price.toFixed(2)}\n\nEscaneie o QR Code PIX na próxima tela para finalizar sua compra.`);
+                });
+            });
+        }
+        
+        // Configurar event listeners
+        function setupEventListeners() {
+            // Filtros de categoria
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remover classe active de todos os botões
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    // Adicionar classe active ao botão clicado
+                    btn.classList.add('active');
+                    
+                    const filter = btn.getAttribute('data-filter');
+                    
+                    if (filter === 'all') {
+                        displayEbooks(ebooks);
+                    } else if (filter === 'promocao') {
+                        const filteredEbooks = ebooks.filter(ebook => ebook.isPromo);
+                        displayEbooks(filteredEbooks);
+                    } else {
+                        const filteredEbooks = ebooks.filter(ebook => ebook.category === filter);
+                        displayEbooks(filteredEbooks);
+                    }
+                });
+            });
+            
+            // Formulário de afiliado
+            affiliateForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Simular envio do formulário
+                setTimeout(() => {
+                    // Mostrar modal de sucesso
+                    successModal.style.display = 'flex';
+                    
+                    // Resetar formulário
+                    affiliateForm.reset();
+                }, 1000);
+            });
+            
+            // Fechar modal de sucesso
+            closeSuccessModal.addEventListener('click', () => {
+                successModal.style.display = 'none';
+            });
+            
+            closeModalBtn.addEventListener('click', () => {
+                successModal.style.display = 'none';
+            });
+            
+            // Fechar modal ao clicar fora
+            window.addEventListener('click', (e) => {
+                if (e.target === successModal) {
+                    successModal.style.display = 'none';
+                }
+            });
+            
+            // Botões de login/cadastro
+            document.getElementById('loginBtn').addEventListener('click', () => {
+                alert('Redirecionando para página de login...');
+            });
+            
+            document.getElementById('registerBtn').addEventListener('click', () => {
+                alert('Redirecionando para página de cadastro...');
+            });
+        }
+        
+        // Inicializar a loja quando o DOM estiver carregado
+        document.addEventListener('DOMContentLoaded', initStore);
+    </script>
+</body>
+</html>
